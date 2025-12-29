@@ -1,0 +1,19 @@
+{
+  "name": "Keemoji",
+  "version": "1.0.0",
+  "description": "Complete Unicode Emoji Manager - Offline & Fast",
+  "main": "main.js",
+  "scripts": {
+    "start": "chcp 65001 && electron .",
+    "dev": "chcp 65001 && electron . --dev"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "fuse.js": "^6.6.2",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

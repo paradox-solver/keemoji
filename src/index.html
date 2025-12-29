@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self';
+                   script-src 'self' 'unsafe-inline';
+                   style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com;
+                   font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com;
+                   img-src 'self' data:;
+                   connect-src 'self';">
+    
+    <title>Keemoji 🚀</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+</head>
+<body>
+    <!-- background decoration -->
+    <div class="background-effects">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+    </div>
+
+    <!-- main container -->
+    <div class="app-container">
+        <!-- title bar -->
+        <div class="title-bar">
+            <div class="title-content">
+                <div class="logo">
+                    <span class="logo-emoji">✨</span>
+                    <span class="logo-text">Ke<span class="logo-highlight">emoji</span></span>
+                </div>
+                <div class="version-badge">v1.0</div>
+            </div>
+            <div class="window-controls">
+                <button class="window-btn" id="btn-minimize" title="minimize">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="window-btn" id="btn-maximize" title="maximize">
+                    <i class="fas fa-square"></i>
+                </button>
+                <button class="window-btn close" id="btn-close" title="closure">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- search bar -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input type="text" 
+                       id="search-input" 
+                       class="search-input"
+                       placeholder="Enter a keyword to search (e.g. 'smiley' or 'building')"
+                       autocomplete="off"
+                       spellcheck="false">
+                <div class="search-actions">
+                    <button class="search-action-btn" id="clear-search" title="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="search-shortcut">⌘F</div>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <button class="action-tab" id="btn-recent" data-active="true" title="Recently used">
+                    <i class="fas fa-history"></i>
+                    <span class="action-label">Recent</span>
+                </button>
+                <button class="action-tab" id="btn-favorites" title="Favorites">
+                    <i class="fas fa-star"></i>
+                    <span class="action-label">Collect</span>
+                </button>
+                <button class="action-tab" id="btn-settings" title="set up">
+                    <i class="fas fa-cog"></i>
+                    <span class="action-label">Settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category navigation -->
+        <div class="categories-nav">
+            <div class="categories-container" id="categories-container">
+                <!-- Dynamically generated -->
+            </div>
+            <div class="categories-scroll-btn left" id="scroll-left">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="categories-scroll-btn right" id="scroll-right">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <!-- Main content area -->
+        <div class="main-content">
+            <!-- Emoji grid -->
+            <div class="emoji-grid-container">
+                <div class="emoji-grid" id="emoji-grid">
+                    <!-- Dynamically generated -->
+                </div>
+                
+                <!-- Empty state -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <div class="empty-title">No Results</div>
+                    <div class="empty-subtitle">Try another keyword or category</div>
+                </div>
+            </div>
+
+            <!-- Side details panel -->
+            <div class="detail-overlay" id="detail-overlay"></div>
+            <div class="detail-sidebar" id="detail-panel">
+                <div class="detail-header">
+                    <div class="detail-emoji-large" id="detail-emoji">😀</div>
+                    <div class="detail-actions">
+                        <button class="detail-action-btn" id="btn-copy-char" title="Copy Emoji">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="detail-action-btn" id="btn-copy-code" title="Copy Code">
+                            <i class="fas fa-code"></i>
+                        </button>
+                        <button class="detail-action-btn" id="btn-favorite" title="Add to favorites">
+                            <i class="far fa-star"></i>
+                        </button>
+                        <button class="detail-action-btn" id="btn-close-detail" title="Close details">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="detail-body">
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">
+                            <i class="fas fa-info-circle"></i> Basic Information
+                        </h3>
+                        <div class="detail-info-grid">
+                            <div class="info-item">
+                                <label>Name</label>
+                                <div class="info-value" id="detail-name">Grinning Face</div>
+                            </div>
+                            <div class="info-item">
+                                <label>Code Point</label>
+                                <div class="info-value code-point" id="detail-codepoint">U+1F600</div>
+                            </div>
+                            <div class="info-item">
+                                <label>Version</label>
+                                <div class="info-value version-badge small" id="detail-version">1.0</div>
+                            </div>
+                            <div class="info-item">
+                                <label>Classification</label>
+                                <div class="info-value" id="detail-category">Smileys & Emotion</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">
+                            <i class="fas fa-tags"></i> Keywords
+                        </h3>
+                        <div class="keywords-container" id="detail-keywords">
+                            <span class="keyword-tag">Face</span>
+                            <span class="keyword-tag">Grin</span>
+                            <span class="keyword-tag">Smile</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">
+                            <i class="fas fa-code"></i> Code Format
+                        </h3>
+                        <div class="code-snippets">
+                            <div class="code-snippet">
+                                <label>HTML</label>
+                                <code class="code-block" id="detail-html">&amp;#x1F600;</code>
+                            </div>
+                            <div class="code-snippet">
+                                <label>JavaScript</label>
+                                <code class="code-block" id="detail-js">"\uD83D\uDE00"</code>
+                            </div>
+                            <div class="code-snippet">
+                                <label>CSS</label>
+                                <code class="code-block" id="detail-css">Content: "\1F600";</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- bottom status bar -->
+        <div class="status-bar">
+            <div id="selected-info" style="margin: 0 10px;">Ready</div>
+            <div class="status-left">
+                <div class="status-item" id="search-stats">
+                    <i class="fas fa-search"></i>
+                    <span>Prepare to search</span>
+                </div>
+            </div>
+            <div class="status-center">
+                <div class="database-info">
+                    <i class="fas fa-database"></i>
+                    <span id="emoji-count">Loading...</span>
+                    <span class="separator">•</span>
+                    <span id="unicode-version">Unicode 15.1</span>
+                </div>
+            </div>
+            <div class="status-right">
+                <button class="status-btn" id="btn-update" title="Check for updates">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Update Library</span>
+                </button>
+                <div class="theme-toggle">
+                    <button class="theme-btn" id="btn-theme" title="switch theme">
+                        <i class="fas fa-moon"></i> Theme
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- settings panel -->
+        <div class="settings-overlay" id="settings-overlay">
+            <div class="settings-panel">
+                <div class="settings-header">
+                    <h2>
+                        <i class="fas fa-cog"></i>
+                        <span>set up</span>
+                    </h2>
+                    <button class="settings-close" id="btn-close-settings">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="settings-body">
+                    <div class="settings-section">
+                        <h3><i class="fas fa-window"></i> Window settings</h3>
+                        <div class="settings-grid">
+                            <div class="setting-item toggle">
+                                <label>
+                                    <input type="checkbox" id="setting-always-on-top" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="setting-label">Always on top</span>
+                                </label>
+                                <div class="setting-description">Window always appears on top of other apps</div>
+                            </div>
+                            
+                            <div class="setting-item toggle">
+                                <label>
+                                    <input type="checkbox" id="setting-keep-visible">
+                                    <span class="toggle-slider"></span>
+                                    <span class="setting-label">Remain visible</span>
+                                </label>
+                                <div class="setting-description">Keep window visible when losing focus</div>
+                            </div>
+                            
+                            <div class="setting-item toggle">
+                                <label>
+                                    <input type="checkbox" id="setting-global-shortcut" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="setting-label">Global shortcut keys</span>
+                                </label>
+                                <div class="setting-description">Ctrl+Shift+E Quick call</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3><i class="fas fa-palette"></i> Appearance settings</h3>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label class="setting-label">Theme mode</label>
+                                <div class="theme-options">
+                                    <button class="theme-option active" data-theme="auto">
+                                        <i class="fas fa-adjust"></i> Automatic
+                                    </button>
+                                    <button class="theme-option" data-theme="light">
+                                        <i class="fas fa-sun"></i> Light
+                                    </button>
+                                    <button class="theme-option" data-theme="dark">
+                                        <i class="fas fa-moon"></i> Dark
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">Display quantity per page</label>
+                                <select class="setting-select" id="setting-page-size">
+                                    <option value="50">50 indivual</option>
+                                    <option value="100" selected>100 indivual</option>
+                                    <option value="200">200 indivual</option>
+                                    <option value="500">500 indivual</option>
+                                </select>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">Emoji size</label>
+                                <div class="emoji-size-slider">
+                                    <input type="range" id="setting-emoji-size" min="24" max="48" value="32">
+                                    <div class="size-preview">
+                                        <span class="preview-emoji" id="size-preview-emoji">😀</span>
+                                        <span class="size-label" id="size-label">32px</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3><i class="fas fa-database"></i> Data management</h3>
+                        <div class="db-info-card">
+                            <div class="db-info-item">
+                                <i class="fas fa-hashtag"></i>
+                                <div class="db-info-content">
+                                    <div class="db-info-label">Total emoji number</div>
+                                    <div class="db-info-value" id="db-total-count">0</div>
+                                </div>
+                            </div>
+                            <div class="db-info-item">
+                                <i class="fas fa-folder"></i>
+                                <div class="db-info-content">
+                                    <div class="db-info-label">Number of categories</div>
+                                    <div class="db-info-value" id="db-category-count">0</div>
+                                </div>
+                            </div>
+                            <div class="db-info-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div class="db-info-content">
+                                    <div class="db-info-label">Last updated</div>
+                                    <div class="db-info-value" id="db-last-updated">unknown</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-actions">
+                            <button class="settings-action-btn primary" id="btn-check-update">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Check for updates</span>
+                            </button>
+                            <button class="settings-action-btn" id="btn-export-data">
+                                <i class="fas fa-download"></i>
+                                <span>Export data</span>
+                            </button>
+                            <button class="settings-action-btn warning" id="btn-clear-data">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Clear cache</span>
+                            </button>
+                        </div>
+
+                        <div class="update-progress-container" id="update-progress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="progress-text" id="progress-text">Prepare to update...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- notify Toast -->
+        <div class="toast-container" id="toast-container">
+            <!-- Toast Messages are inserted dynamically -->
+        </div>
+    </div>
+
+    <!-- script -->
+    <script src="renderer.js"></script>
+    <script src="search.js"></script>
+    <script src="ui-enhancements.js"></script>
+</body>
+</html>
